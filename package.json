@@ -1,0 +1,66 @@
+{
+  "name": "mercado-livre-cli",
+  "version": "0.2.0",
+  "description": "Aplicação Desktop para integração com a API do Mercado Livre",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "gen:icon": "node scripts/gen-icon.mjs",
+    "build": "vite build && tsc --project tsconfig.build.json --outDir dist-electron",
+    "build:exe": "npm run gen:icon && npm run build && set ELECTRON_BUILDER_DISABLE_CODE_SIGNING=true&& set CSC_IDENTITY_AUTO_DISCOVERY=false&& set WIN_CSC_LINK=&& if exist \"%LOCALAPPDATA%\\electron-builder\\Cache\\winCodeSign\" rmdir /s /q \"%LOCALAPPDATA%\\electron-builder\\Cache\\winCodeSign\" && electron-builder -w --publish never",
+    "lint": "eslint . --ext .ts",
+    "prepare": "husky install"
+  },
+  "main": "dist-electron/main.js",
+  "homepage": "./",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "form-data": "^4.0.0",
+    "node-firebird": "^0.9.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.5.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.2.4",
+    "electron-builder": "^24.9.1",
+    "eslint": "^8.57.0",
+    "husky": "^9.1.6",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.0.8",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.mercadolivre.cli",
+    "productName": "Mercado Livre CLI",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "web-dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/node-firebird/**/*"
+    ],
+    "win": {
+      "target": ["dir"]
+    }
+  }
+}

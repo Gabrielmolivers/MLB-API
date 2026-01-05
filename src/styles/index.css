@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --primary: #0f172a;
+  --primary-accent: #14b8a6;
+  --primary-glow: #7dd3fc;
+  --success: #16a34a;
+  --error: #ef4444;
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --panel: #111827;
+  --panel-light: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #1f2a3a;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.12), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(125, 211, 252, 0.12), transparent 35%),
+    linear-gradient(180deg, #0b1220 0%, #0a0f1d 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}

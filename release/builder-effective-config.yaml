@@ -1,0 +1,16 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.mercadolivre.cli
+productName: Mercado Livre CLI
+files:
+  - filter:
+      - web-dist/**/*
+      - dist-electron/**/*
+      - node_modules/**/*
+asarUnpack:
+  - node_modules/node-firebird/**/*
+win:
+  target:
+    - dir
+electronVersion: 28.3.3

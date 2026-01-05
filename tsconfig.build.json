@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    "sourceMap": false,
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "module": "esnext",
+    "target": "es2020",
+    "moduleResolution": "node"
+  },
+  "include": ["electron"],
+  "exclude": ["node_modules", "test", "**/*.spec.ts", "**/*.test.ts", "src/**/*.dev.ts"]
+}

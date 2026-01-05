@@ -1,0 +1,22 @@
+﻿
+> mercado-livre-cli@0.2.0 build:exe
+> npm run gen:icon && npm run build && set ELECTRON_BUILDER_DISABLE_CODE_SIGNING=true&& set CSC_IDENTITY_AUTO_DISCOVERY=false&& set WIN_CSC_LINK=&& if exist "%LOCALAPPDATA%\electron-builder\Cache\winCodeSign" rmdir /s /q "%LOCALAPPDATA%\electron-builder\Cache\winCodeSign" && electron-builder -w --publish never
+
+
+> mercado-livre-cli@0.2.0 gen:icon
+> node scripts/gen-icon.mjs
+
+Icon generated at: C:\Users\Suporte\Documents\Projetos\mercado-livre-api\build\icon.ico
+
+> mercado-livre-cli@0.2.0 build
+> vite build && tsc --project tsconfig.build.json --outDir dist-electron
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 54 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mweb-dist/[22m[32mindex.html                 [39m[1m[2m  0.42 kB[22m[1m[22m[2m Ôöé gzip:  0.29 kB[22m
+[2mweb-dist/[22m[35massets/index-BPd6ChqC.css  [39m[1m[2m  9.18 kB[22m[1m[22m[2m Ôöé gzip:  2.50 kB[22m
+[2mweb-dist/[22m[36massets/index-6eHR3hqJ.js   [39m[1m[2m169.56 kB[22m[1m[22m[2m Ôöé gzip: 53.09 kB[22m
+[32mÔ£ô built in 3.14s[39m
