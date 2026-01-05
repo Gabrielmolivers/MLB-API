@@ -4,3 +4,9 @@ dist/
 .env.local
 .cache/
 .DS_Store
+
+# Build artifacts
+exe/
+release/
+dist-electron/
+build/
